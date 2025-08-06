@@ -1,0 +1,444 @@
+/*FONTS */
+@font-face {
+  font-family: 'OpenSans';
+  src: url('../fonts/OpenSans-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+/* BASE STYLE SECTION */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth; /* smooth scrolling  */
+}
+body {
+  font-family: 'OpenSans', sans-serif;
+  background-color: #1d1c1c;
+  color: #dbdada;
+  line-height: 1.6; /* Space between lines*/
+}
+img {
+  max-width: 100%;
+  display: block;  /* Remove gap below image */
+  border-radius: 10px; /* Rounded corners */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+img:hover {
+  transform: scale(1.05); /* Zoom in on hover */
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.3); /* Glowing border*/
+}
+h1, h2, h3 {
+  margin-bottom: 20px;
+  font-weight: bold;
+  color: #00ffff; /* base text color */
+  animation: glowEffect 2s ease-in-out infinite alternate; /* gloweffect loop it infinite */
+}
+@keyframes glowEffect {
+  0% {
+    text-shadow: 0 0 5px #00ffff; /* start with little glow */
+  }
+  100% {
+    text-shadow: 0 0 15px #00ffff, 0 0 25px #00ffff; /* end with alot glow */
+  }
+}
+p {
+  margin-bottom: 15px;
+}
+section {
+  padding: 80px 20px; /* Space inside sections */
+  transition: background-color 0.3s ease; /* color chnage */
+}
+.container {
+  max-width: 1000px;
+  margin: auto; /* Centers the container */
+  padding: 0 20px;
+}
+/*  HERO SECTION */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center; /* vertically Center*/
+  justify-content: center; /* horizontally  Center  */
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+/* Animated background */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(270deg, #0fe7ca, #ff4081, #00ffff);  /*horizontal gradient background */
+  background-size: 600% 600%; /* make the background wide */
+  animation: gradientBG 15s ease infinite;
+  opacity: 0.3;  /* semi-transparent backgrouund */
+  z-index: 0;    /*horizontal gradient background */
+}  
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; } /* Start from left */
+  50% { background-position: 100% 50%; }/* then to right*/
+  100% { background-position: 0% 50%; } /* end to left */
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 columns */
+  gap: 40px;   /* Adds space between the columns */
+  text-align: left;  /* Aligns text to the left */
+  opacity: 0;
+  transform: translateY(40px); /*slightly lower */
+  animation: fadeSlideUp 1.2s ease forwards;
+  animation-delay: 0.3s;
+}
+@keyframes fadeSlideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);   /* Moves element to original position */
+  }
+}
+.hero h1 {
+  font-size: 3.5rem;
+  background: linear-gradient(90deg, #00ffff, #ff4081);
+  background-clip: text; /* letters are filled with the gradient */
+  color: transparent;
+  animation: textGlow 3s ease-in-out infinite alternate;  /*  glowing animation repeats forever */
+  transition: color 0.3s ease; /* chnage color on hovering */
+  cursor: default;
+  animation: glowPop 3s ease-in-out infinite alternate;/* pop up text */
+  transition: transform 0.3s ease;
+}
+.hero h1:hover {
+  color: #fff;
+  background: none;
+  filter: none;
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 10px #00ffff);
+} 
+@keyframes glowPop {
+  0% {
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #ff4081; /* small glow */
+    transform: scale(1);
+  }
+  100% {
+    text-shadow: 0 0 20px #00ffff, 0 0 30px #ff4081; /* bigger glow */
+    transform: scale(1.05); /* zoom in */
+  }
+}
+/* LOGO SECTION */
+.logo {
+  font-family: 'Montserrat', sans-serif;  /* Use a clean, bold font */
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #00ffff;        /* Bright cyan color */
+  text-decoration: none; /* Remove underline */
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: text-shadow 0.3s ease;
+}
+.navbar .nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Logo left, links right */
+}
+/* NAVIGATION SECTION */
+nav {
+  background-color: #1a1a1a;
+  padding: 1rem 0; /* space above and below*/
+  position: sticky; /* when scrolling sticks to the top */
+  top: 0;
+  width: 100%; /* full width */
+  z-index: 1000;
+}
+nav ul {
+  display: flex;
+  justify-content: center; /* center items horizontally */
+  gap: 2rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+nav ul li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: color 0.3s, border-bottom 0.3s; /* border change while hovering */
+  padding: 0.5rem 0;
+  border-bottom: 2px solid transparent;
+}
+nav ul li a:hover,
+nav ul li a:focus {
+  color: #00bcd4;
+  border-bottom: 2px solid #00bcd4;
+}
+/* ABOUT SECTION */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 column */
+  gap: 40px; /* space between column */
+  align-items: center; /* items are vertically center */
+}
+.about-grid p {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 12px; /* round corners */
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.1); /* glowing effect */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.about-img img {
+  width: 180px;          
+  height: auto; /* height adjust automatically */
+  object-fit: cover;     /* crop image */
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: block;
+  margin: 0 auto;        /* center inside container */
+}
+.about-grid p:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+}
+.about-img img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+}
+/* CERTIFICATES SECTION */
+.certifications-section {
+  padding: 60px 20px;
+  text-align: center; /* center all text */
+}
+.certifications-section h2 {
+  font-size: 2.5rem; /* font size */
+  margin-bottom: 40px;
+  color: #00bcd4;
+}
+.certification-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  justify-content: center;
+  max-width: 1000px;
+  margin: 0 auto;   /* Center horizontally */
+}
+.cert-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;   /* Rounded corners */
+  box-shadow: 0 0 20px rgba(0, 170, 255, 0.3);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+.cert-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.cert-card:hover img {
+  transform: scale(1.05);
+  filter: brightness(40%);
+}
+.cert-info {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  flex-direction: column;   /* items vertically */
+  justify-content: center;  /* Center vertically */
+  align-items: center;  /* Center horizontally */
+}
+/* Show certificate info when hovering over the card */
+.cert-card:hover .cert-info {
+  opacity: 1;
+}
+.cert-info h3 { /* Certificate title styling */
+  font-size: 1.3rem; 
+  margin-bottom: 10px; /* Adds space below the heading */
+  color: #00cfff; /* Light blue color */
+}
+.cert-info p { /* Certificate description styling */
+  font-size: 1rem;
+  color: #ccc; /* Light gray text */
+  line-height: 1.4;
+  text-align: center; /* Center align text */
+}
+/* Skills section overall styling */
+.skills-icons-section {
+  padding: 60px 20px; /* Top & bottom space, side padding */
+  background-color: #111; /* Dark background */
+  text-align: center; /* Center everything inside */
+}
+/* Skills section heading styling */
+.skills-icons-section h2 {
+  font-size: 2.5rem; /* Large font for the heading */
+  color: #00d9ff; /* Bright cyan text */
+  margin-bottom: 40px; /* Space below heading */
+}
+/* Layout for skill icons*/
+.skills-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); /* Responsive columns */
+  gap: 30px; /* Space between items */
+  max-width: 900px; /* Limit width */
+  margin: 0 auto; /* Center grid */
+}
+.icon-box { /* Each skill & tech icon box styling */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center icon and text */
+  background: #1c1c1c; /* Dark box background */
+  padding: 15px; /* Inner space */
+  border-radius: 12px; /* Rounded corners */
+  transition: transform 0.3s, background-color 0.3s; /* Smooth hover effect */
+  cursor: pointer; /* Shows pointer on hover */
+}
+.icon-box img { /* Icon image inside box */
+  width: 50px;
+  height: 50px;
+  object-fit: contain; /* Keep image aspect ratio */
+  margin-bottom: 10px; /* Space below image */
+  transition: transform 0.3s ease; /* Smooth image scaling */
+}
+.icon-box span { /* Icon label text styling */
+  color: #ccc; /* Light gray text */
+  font-size: 0.9rem;
+  transition: color 0.3s ease; /* Smooth color change */
+}
+.icon-box:hover { /* Hover effects for icon box */
+  background-color: #222; /* Slightly lighter background */
+  transform: scale(1.1); /* Slight zoom effect */
+}
+/* Hover effects for icon image */
+.icon-box:hover img {
+  transform: scale(1.2); /* Icon zoom effect */
+}
+.icon-box:hover span { /* Hover effects for icon text */
+  color: #00ffd9; /* Bright color on hover */
+}
+/* PROJECT SECTION  */
+.project-row {
+  display: grid;  /* Use grid layout */
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 60px;  /* Space below the whole row */
+  align-items: center;
+}
+/* PROJECT INFO BOX */
+.project-info {
+  background-color: rgba(255, 255, 255, 0.03); /* Slightly transparent background */
+  padding: 20px; /* Inner spacing */
+  border-radius: 10px; /* Rounded corners */
+  transition: background-color 0.3s, transform 0.3s; /* Smooth hover effects */
+}
+/* Hover effect for project info box */
+.project-info:hover {
+  background-color: rgba(0, 255, 255, 0.05); /* Light cyan tint on hover */
+  transform: translateY(-8px); /* Moves box slightly up */
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3); 
+}
+/*CONTACT FORM*/
+form {
+  display: grid;
+  gap: 20px; /* Space between inputs */
+  background-color: rgba(255, 255, 255, 0.02); /* Slightly transparent background */
+  padding: 30px; /* Inner spacing */
+  border-radius: 10px; /* Rounded corners */
+  max-width: 600px; 
+  margin: auto; /* Center form horizontally */
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.1); /* Soft glow effect */
+  transition: box-shadow 0.3s ease; 
+}
+form:hover { /* Form hover effect */
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.4); 
+}
+/*INPUT FIELDS*/
+input, textarea {
+  padding: 12px; /* Comfortable inner spacing */
+  border: 1px solid #333; /* Dark border */
+  border-radius: 8px; /* Rounded corners */
+  background: #222; /* Dark input background */
+  color: #fff; /* White text */
+  font-size: 1rem; /* Normal text size */
+  transition: border-color 0.3s, background 0.3s; 
+}
+input:focus, textarea:focus { /* Focus effect for input fields */
+  border-color: #00ffff; /* Cyan border on focus */
+  background: #111; /* Darker background */
+  outline: none; 
+}
+/* SUBMIT BUTTON */
+button {
+  padding: 12px 20px; /* Button size */
+  border: none; 
+  background-color: #00ffff; /* Cyan button background */
+  color: #111; /* Dark text */
+  font-size: 1rem; /* Normal font size */
+  border-radius: 8px; /* Rounded corners */
+  cursor: pointer; /* Pointer cursor on hover */
+  transition: transform 0.3s ease, background-color 0.3s ease; /* Smooth hover effects */
+}
+button:hover { /* Hover effect for button */
+  background-color: #00cccc; /* Slightly darker cyan */
+  transform: scale(1.05); /* Slight zoom */
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3); /* Cyan glow shadow */
+}
+/* FOOTER SECTION */
+footer {
+  text-align: center; /* Center text */
+  background-color: #000; /* Black background */
+  font-size: 0.9rem; /* Smaller text size */
+  padding: 2rem 1rem; /* Space around text */
+  color: #999; /* Light gray text */
+  font-family: 'Open Sans', sans-serif; /* Clean font */
+}
+footer p {
+  margin-bottom: 1rem;   /* Space below */
+  color: #ccc;
+  font-size: 0.9rem;
+}
+footer .social-links {
+  display: flex;   /* Use flexbox*/
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap; /* wrap on small screens */
+}
+footer .social-links a {
+  text-decoration: none; /* remove underline */
+  color: #fff;
+  background-color: #333;
+  border: 1px solid #555;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+footer .social-links a:hover {
+  background-color: #42cfda;
+  color: #000;
+  border-color: #53bce6;/* on hovering light blue color */
+  transform: scale(1.05); /* Slightly enlarge on hover */
+}
+/* ANIMATION SECTION */
+.fade-in {
+  opacity: 0; /* Start fully transparent */
+  animation: fadeIn 1s ease-in forwards;
+}
+@keyframes fadeIn {
+  to {
+    opacity: 1;  /* End with  fully visible */
+  }
+} 
